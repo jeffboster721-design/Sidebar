@@ -32,6 +32,12 @@ struct SettingsView: View {
                 MembersSection()
 
                 Section {
+                    NavigationLink { UsageView() } label: {
+                        LabeledContent("API costs", value: "\(UsageLedger.dollars(model.usage.total(month: UsageLedger.month(of: Date())).cost)) this month")
+                    }
+                }
+
+                Section {
                     Picker("Time limit", selection: $model.settings.timeLimitSeconds) {
                         Text("1 minute").tag(60)
                         Text("2 minutes").tag(120)

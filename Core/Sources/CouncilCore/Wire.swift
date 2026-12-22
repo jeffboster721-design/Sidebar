@@ -32,7 +32,7 @@ enum Wire {
                 : "https://api.openai.com/v1/chat/completions")!
             headers = ["Authorization": "Bearer \(key)"]
             body = [
-                "model": model, "stream": true,
+                "model": model, "stream": true, "stream_options": ["include_usage": true],
                 "messages": [["role": "system", "content": prompt.system]]
                     + prompt.turns.map { ["role": $0.role.rawValue, "content": $0.text] },
             ]

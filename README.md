@@ -12,6 +12,7 @@ If someone still disagrees, that AI's view follows as an **Outlier**.
 </p>
 
 You bring your own API keys. One question takes about 9 to 17 AI requests, billed to your accounts.
+Settings → API costs shows an estimate in dollars for each company. The prices are in `Core/Sources/CouncilCore/Usage.swift`.
 
 ## Run it
 

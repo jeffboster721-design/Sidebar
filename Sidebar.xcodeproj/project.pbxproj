@@ -17,10 +17,12 @@
 		64A2E957CBE6D8E1BA9AF12D /* GoogleAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54BC47903BE6D1BD6616AEE /* GoogleAuth.swift */; };
 		71EB87DC2BB0E21D5DD934CB /* DriveSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2AD49B045BA75D59E73E6D /* DriveSettingsView.swift */; };
 		809DFD926ACD9E19A1527880 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21FAF74BD2D872158E854542 /* SetupView.swift */; };
+		A5A6E20B0000000000000000 /* UsageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A6E20F0000000000000000 /* UsageView.swift */; };
 		905CC1FD9DD27ADEEC6D282F /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93817D6E9A1EF5F49E66CAD /* Keychain.swift */; };
 		9C7AC32BACC08C2B20EB8186 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF830CB92F245448AC20727 /* AppModel.swift */; };
 		A328FF7C1A35119DD1254E0F /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41385B01C3C9B43ABA1A980 /* Config.swift */; };
 		ACC33C38005D17F9FA8FA642 /* Wire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27370F1ACF946153A8F1B63A /* Wire.swift */; };
+		A5A6E10B0000000000000000 /* Usage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A6E10F0000000000000000 /* Usage.swift */; };
 		B1E30FCBBB87A68C9941C520 /* Drive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B2EFE26BABC717EB13591B /* Drive.swift */; };
 		B88259BCC02E9504F0E01DDB /* CouncilEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65BCF542D028783828D21DE /* CouncilEngine.swift */; };
 		CE1C79AF2D9825BC25E4AC51 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6F34C0C597DFC1A0FAFFAF1 /* Assets.xcassets */; };
@@ -35,7 +37,9 @@
 		C0F16C0F16C0F16C0F16C0F1 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		15763EC9587607ECB386EBB4 /* MeetingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MeetingView.swift; sourceTree = "<group>"; };
 		21FAF74BD2D872158E854542 /* SetupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		A5A6E20F0000000000000000 /* UsageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UsageView.swift; sourceTree = "<group>"; };
 		27370F1ACF946153A8F1B63A /* Wire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Wire.swift; sourceTree = "<group>"; };
+		A5A6E10F0000000000000000 /* Usage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Usage.swift; sourceTree = "<group>"; };
 		2791A027B3FDC8BD8882C579 /* Conversation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Conversation.swift; sourceTree = "<group>"; };
 		2821FE4AF115317C8F8DBB99 /* Provider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 		2956D2BF3728257DC0D6A23A /* MessageBubble.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageBubble.swift; sourceTree = "<group>"; };
@@ -80,6 +84,7 @@
 				2956D2BF3728257DC0D6A23A /* MessageBubble.swift */,
 				35A7B37007FFE1DB59967AEB /* SettingsView.swift */,
 				21FAF74BD2D872158E854542 /* SetupView.swift */,
+				A5A6E20F0000000000000000 /* UsageView.swift */,
 				6BD648A4A043048D0B6B3EE9 /* Theme.swift */,
 			);
 			name = Views;
@@ -128,6 +133,7 @@
 				2821FE4AF115317C8F8DBB99 /* Provider.swift */,
 				6BA26F1D83E1C1C10EF7749B /* ProviderClient.swift */,
 				27370F1ACF946153A8F1B63A /* Wire.swift */,
+				A5A6E10F0000000000000000 /* Usage.swift */,
 			);
 			name = Core;
 			path = Core/Sources/CouncilCore;
@@ -230,6 +236,7 @@
 				6462DCDE5D9668342AD242EE /* MessageBubble.swift in Sources */,
 				E60277D0DD07A6C808816337 /* SettingsView.swift in Sources */,
 				809DFD926ACD9E19A1527880 /* SetupView.swift in Sources */,
+				A5A6E20B0000000000000000 /* UsageView.swift in Sources */,
 				F0798426548B571A82FA5D4E /* Theme.swift in Sources */,
 				22B8C8A4EB3A990EA7CB2933 /* Conversation.swift in Sources */,
 				B88259BCC02E9504F0E01DDB /* CouncilEngine.swift in Sources */,
@@ -238,6 +245,7 @@
 				0A39E220BE8C8516E5DB0F16 /* Provider.swift in Sources */,
 				18853A497D770ACB801A44E8 /* ProviderClient.swift in Sources */,
 				ACC33C38005D17F9FA8FA642 /* Wire.swift in Sources */,
+				A5A6E10B0000000000000000 /* Usage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

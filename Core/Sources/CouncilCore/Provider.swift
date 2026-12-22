@@ -33,6 +33,16 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Where the user sees the exact bill.
+    var billingPage: URL {
+        switch self {
+        case .claude: URL(string: "https://platform.claude.com/spending/billing")!
+        case .chatGPT: URL(string: "https://platform.openai.com/usage")!
+        case .gemini: URL(string: "https://aistudio.google.com/usage")!
+        case .grok: URL(string: "https://console.x.ai")!
+        }
+    }
+
     /// Tried in order against the live model list, so a retired model does not break the app.
     var preferredModels: [String] {
         switch self {

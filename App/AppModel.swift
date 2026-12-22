@@ -38,6 +38,7 @@ final class AppModel {
     private(set) var approvals: [UUID: PendingApproval] = [:]
     let google = GoogleAuth()
     private(set) var connected: Set<ProviderID> = []
+    private(set) var usage = UsageLedger()
     private(set) var availableModels: [ProviderID: [String]] = [:]
     var settings = CouncilSettings() {
         didSet { if settings != oldValue { saveSettings() } }
@@ -46,11 +47,16 @@ final class AppModel {
     @ObservationIgnored private var tasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private let transport = URLSessionTransport()
     private static let settingsKey = "settings"
+    private static let usageKey = "usage"
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.settingsKey),
            let saved = try? JSONDecoder().decode(CouncilSettings.self, from: data) {
             settings = saved
+        }
+        if let data = UserDefaults.standard.data(forKey: Self.usageKey),
+           let saved = try? JSONDecoder().decode(UsageLedger.self, from: data) {
+            usage = saved
         }
         connected = Set(ProviderID.allCases.filter { Keychain.key(for: $0) != nil })
         conversations = Self.loadConversations()
@@ -92,7 +98,9 @@ final class AppModel {
 
         let members = ProviderID.allCases.compactMap { provider -> ProviderClient? in
             guard let key = Keychain.key(for: provider) else { return nil }
-            return ProviderClient(id: provider, apiKey: key, model: settings.model(for: provider), transport: transport)
+            return ProviderClient(id: provider, apiKey: key, model: settings.model(for: provider), transport: transport) { [weak self] used in
+                Task { @MainActor in self?.record(used, for: provider) }
+            }
         }
         var engine = CouncilEngine(
             members: members,
@@ -234,6 +242,13 @@ final class AppModel {
         guard let first = models.first else { return }
         availableModels[provider] = models
         if !models.contains(settings.model(for: provider)) { settings.models[provider] = first }
+    }
+
+    // MARK: Costs
+
+    private func record(_ used: RequestUsage, for provider: ProviderID) {
+        usage.add(used, for: provider)
+        if let data = try? JSONEncoder().encode(usage) { UserDefaults.standard.set(data, forKey: Self.usageKey) }
     }
 
     // MARK: Storage

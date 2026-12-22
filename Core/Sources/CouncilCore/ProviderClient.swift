@@ -15,21 +15,29 @@ struct ProviderClient: CouncilMember {
     let model: String
     let transport: any HTTPTransport
     var retryDelay: Duration = .seconds(2)
+    /// Called once for every request the company accepted, also when it was cut off.
+    var onUsage: @Sendable (RequestUsage) -> Void = { _ in }
 
     func stream(_ prompt: Prompt) -> AsyncThrowingStream<String, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
+                var finished = false
                 do {
                     let request = try Wire.chatRequest(id, key: apiKey, model: model, prompt: prompt)
-                    var finished = false
-                    reading: for try await line in try await open(request) {
+                    let lines = try await open(request)
+                    var meter = UsageMeter(provider: id, model: model)
+                    defer { onUsage(meter.result(answered: finished)) }
+                    for try await line in lines {
+                        meter.read(line: line)
+                        if finished { continue }
                         for part in try Wire.decode(line: line, from: id) {
                             switch part {
                             case .text(let text): continuation.yield(text)
                             case .truncated: continuation.yield(" … (cut off)")
                             case .done:
+                                // The answer is complete. Read on, because some companies report usage after it.
                                 finished = true
-                                break reading
+                                continuation.finish()
                             }
                         }
                     }
@@ -40,7 +48,9 @@ struct ProviderClient: CouncilMember {
                     continuation.finish(throwing: error)
                 }
             }
-            continuation.onTermination = { _ in task.cancel() }
+            continuation.onTermination = { reason in
+                if case .cancelled = reason { task.cancel() }
+            }
         }
     }
 
