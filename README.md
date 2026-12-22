@@ -24,6 +24,7 @@ Settings → API costs shows an estimate in dollars for each company. The prices
    ```
 3. Choose your iPhone or a simulator and press Run.
 4. The app walks you through choosing a chair, adding API keys, giving permission, and Google Drive.
+   Settings → How to set up explains how to get a key from each company, with links.
 
 ## Turn on Google Drive (optional)
 

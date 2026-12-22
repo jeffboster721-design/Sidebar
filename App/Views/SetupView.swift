@@ -111,7 +111,7 @@ struct SetupView: View {
     @ViewBuilder
     private var keys: some View {
         Section {
-            Text("Each AI needs an API key from its company. It is separate from a subscription, and use is billed to you there. Tap an AI for the link.")
+            Text("Each AI needs an API key from its company. It is separate from a subscription, and use is billed to you there. Tap an AI for step-by-step help.")
                 .font(.subheadline)
         }
         MembersSection()

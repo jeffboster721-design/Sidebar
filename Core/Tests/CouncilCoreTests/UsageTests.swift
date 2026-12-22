@@ -85,6 +85,19 @@ final class UsageTests: XCTestCase {
         do { for try await _ in client.stream(Prompt(system: "s", turns: [])) {}; XCTFail("expected an error") } catch {}
     }
 
+    func testEverySetupStepLinksToTheRightCompany() {
+        let hosts: [ProviderID: String] = [.claude: "platform.claude.com", .chatGPT: "platform.openai.com", .gemini: "aistudio.google.com", .grok: "console.x.ai"]
+        for id in ProviderID.allCases {
+            XCTAssertEqual(id.setupSteps.count, 4)
+            for step in id.setupSteps {
+                XCTAssertEqual(step.link?.host, hosts[id], step.title)
+                XCTAssertEqual(step.link?.scheme, "https")
+                XCTAssertNotNil(step.linkName)
+            }
+            XCTAssertEqual(id.setupSteps.last?.link, id.keyPage)
+        }
+    }
+
     func testLedger() throws {
         var ledger = UsageLedger()
         ledger.add(RequestUsage(inputTokens: 10, outputTokens: 5, cost: 0.02), for: .claude, on: december)

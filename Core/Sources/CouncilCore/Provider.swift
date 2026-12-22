@@ -26,10 +26,10 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Where the user creates an API key.
     var keyPage: URL {
         switch self {
-        case .claude: URL(string: "https://platform.claude.com/settings/keys")!
+        case .claude: URL(string: "https://platform.claude.com/keys/api-keys")!
         case .chatGPT: URL(string: "https://platform.openai.com/api-keys")!
         case .gemini: URL(string: "https://aistudio.google.com/apikey")!
-        case .grok: URL(string: "https://console.x.ai")!
+        case .grok: URL(string: "https://console.x.ai/team/default/api-keys")!
         }
     }
 
@@ -39,7 +39,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         case .claude: URL(string: "https://platform.claude.com/spending/billing")!
         case .chatGPT: URL(string: "https://platform.openai.com/usage")!
         case .gemini: URL(string: "https://aistudio.google.com/usage")!
-        case .grok: URL(string: "https://console.x.ai")!
+        case .grok: URL(string: "https://console.x.ai/team/default/usage")!
         }
     }
 

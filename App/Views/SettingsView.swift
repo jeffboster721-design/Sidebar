@@ -8,6 +8,10 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink { SetupGuideView() } label: { Label("How to set up", systemImage: "book") }
+                }
+
                 ConsentSection()
 
                 Section {
@@ -106,6 +110,8 @@ struct MembersSection: View {
 
 struct ProviderSettingsView: View {
     let provider: ProviderID
+    /// Off when the guide itself opened this screen.
+    var showsGuide = true
     @Environment(AppModel.self) private var model
     @State private var key = ""
     @State private var error: String?
@@ -129,6 +135,9 @@ struct ProviderSettingsView: View {
                 }
                 .disabled(key.isEmpty || isChecking)
                 if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+                if showsGuide {
+                    NavigationLink("How to get a key, step by step") { ProviderGuideView(provider: provider) }
+                }
                 Link("Get a key from \(provider.company)", destination: provider.keyPage)
                 if isConnected {
                     Button("Remove key", role: .destructive) { model.disconnect(provider) }
