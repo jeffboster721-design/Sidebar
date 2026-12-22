@@ -1,0 +1,8 @@
+// Settings that are yours to fill in. Put your own values in a file called Local.xcconfig next to this one.
+// Git ignores that file, so they stay on your Mac. See README.md.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.sidebar
+DEVELOPMENT_TEAM =
+// The iOS client ID from Google Cloud, like 1234-abc.apps.googleusercontent.com. Leave empty to build without Drive.
+GOOGLE_CLIENT_ID =
+
+#include? "Local.xcconfig"
